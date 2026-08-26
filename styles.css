@@ -230,14 +230,29 @@ h1 {
 
 footer {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 10px 16px;
   margin-top: 28px;
   color: #70817f;
   font-size: 0.8rem;
 }
 
-footer span { color: #d65c49; }
+.thanks {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.thanks span { color: #d65c49; }
+
+.view-counter {
+  display: block;
+  width: auto;
+  height: 20px;
+  border: 0;
+}
 
 @media (max-width: 650px) {
   .landing-page { align-items: start; padding: 14px; }
