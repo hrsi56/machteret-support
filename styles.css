@@ -91,6 +91,11 @@ a { color: inherit; }
   line-height: 1.65;
 }
 
+.intro strong {
+  color: #a34735;
+  font-weight: 800;
+}
+
 .actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
