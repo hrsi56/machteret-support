@@ -22,7 +22,7 @@ body {
     linear-gradient(90deg, rgba(16, 46, 44, 0.035) 1px, transparent 1px),
     var(--paper);
   background-size: 32px 32px;
-  font-family: Arial, "Noto Sans Hebrew", sans-serif;
+  font-family: "Rubik", Arial, sans-serif;
 }
 
 a { color: inherit; }
@@ -62,13 +62,13 @@ a { color: inherit; }
 
 .support-card {
   position: relative;
-  width: min(100%, 900px);
+  width: min(100%, 840px);
   overflow: hidden;
   border: 1px solid rgba(16, 46, 44, 0.18);
   border-radius: 30px;
   background: rgba(255, 253, 247, 0.94);
   box-shadow: 0 30px 90px rgba(19, 48, 45, 0.13), 0 2px 0 rgba(255, 255, 255, 0.8) inset;
-  padding: clamp(28px, 5vw, 58px);
+  padding: clamp(30px, 5vw, 54px);
 }
 
 .support-card::before {
@@ -81,58 +81,21 @@ a { color: inherit; }
   content: "";
 }
 
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  margin-bottom: clamp(24px, 4vw, 38px);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: #f7f2e8;
-  padding: 8px 13px;
-  color: var(--muted);
-  font-size: 0.82rem;
-  font-weight: 700;
-}
-
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #3f8f72;
-  box-shadow: 0 0 0 4px rgba(63, 143, 114, 0.13);
-}
-
-.kicker {
-  margin: 0 0 12px;
-  color: #bc5a45;
-  font-size: clamp(0.9rem, 2vw, 1rem);
-  font-weight: 800;
-}
-
-h1 {
-  max-width: 610px;
-  margin: 0;
-  font-size: clamp(2.35rem, 5.8vw, 4.15rem);
-  font-weight: 900;
-  letter-spacing: -0.045em;
-  line-height: 1.02;
-  text-wrap: balance;
-}
-
 .intro {
-  max-width: 710px;
-  margin: 22px 0 0;
-  color: var(--muted);
-  font-size: clamp(1rem, 2vw, 1.13rem);
-  line-height: 1.7;
+  max-width: 740px;
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.2rem, 2.5vw, 1.42rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.65;
 }
 
 .actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
-  margin-top: clamp(30px, 5vw, 44px);
+  margin-top: clamp(28px, 4vw, 38px);
 }
 
 .action-button {
@@ -193,12 +156,13 @@ h1 {
   min-width: 0;
 }
 
-.button-copy strong { font-size: 1.1rem; }
+.button-copy strong { font-size: 1.22rem; }
 
 .button-copy small {
   overflow: hidden;
   color: var(--muted);
-  font-size: 0.76rem;
+  font-size: 0.88rem;
+  font-weight: 500;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -208,41 +172,20 @@ h1 {
 .action-button:hover .arrow { transform: translateX(-4px); }
 
 .join-card {
-  display: grid;
-  grid-template-columns: minmax(180px, 0.7fr) minmax(0, 1.7fr);
-  gap: 26px;
   margin-top: 24px;
   border: 1px solid var(--line);
   border-radius: 20px;
   background: #f7f2e8;
-  padding: 24px;
-}
-
-.join-heading {
-  align-self: start;
-}
-
-.join-label {
-  display: inline-block;
-  margin-bottom: 8px;
-  color: #bc5a45;
-  font-size: 0.74rem;
-  font-weight: 800;
-}
-
-h2 {
-  margin: 0;
-  font-size: clamp(1.3rem, 2.5vw, 1.7rem);
-  letter-spacing: -0.025em;
-  line-height: 1.15;
+  padding: clamp(22px, 3.5vw, 30px);
 }
 
 .join-copy {
   display: grid;
-  gap: 12px;
-  color: var(--muted);
-  font-size: 0.93rem;
-  line-height: 1.65;
+  gap: 16px;
+  color: #364f4d;
+  font-size: clamp(1.02rem, 2vw, 1.13rem);
+  font-weight: 500;
+  line-height: 1.7;
 }
 
 .join-copy p {
@@ -251,35 +194,10 @@ h2 {
 
 .join-copy a {
   color: #24657e;
-  font-weight: 800;
+  font-size: 1.05em;
+  font-weight: 700;
   text-decoration-color: rgba(36, 101, 126, 0.35);
   text-underline-offset: 4px;
-}
-
-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 10px 16px;
-  margin-top: 28px;
-  color: #70817f;
-  font-size: 0.8rem;
-}
-
-.thanks {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.thanks span { color: #d65c49; }
-
-.view-counter {
-  display: block;
-  width: auto;
-  height: 20px;
-  border: 0;
 }
 
 @media (max-width: 650px) {
@@ -291,12 +209,11 @@ footer {
     padding: 34px 22px 28px;
   }
 
-  .eyebrow { margin-bottom: 28px; font-size: 0.74rem; }
-  h1 { font-size: clamp(2.25rem, 11vw, 3.4rem); }
-  .intro { margin-top: 18px; font-size: 1rem; line-height: 1.65; }
+  .intro { font-size: 1.12rem; line-height: 1.65; }
   .actions { grid-template-columns: 1fr; }
   .action-button { min-height: 92px; }
-  .join-card { grid-template-columns: 1fr; gap: 16px; padding: 20px; }
+  .join-card { padding: 20px; }
+  .join-copy { font-size: 1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
