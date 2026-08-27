@@ -144,30 +144,30 @@
         revealButton.setAttribute("aria-expanded", "true");
         revealButton.disabled = true;
         revealButton.classList.add("is-activated");
-        revealZone.classList.add("is-revealed");
-        linksPanel.classList.add("is-open");
 
         window.setTimeout(() => {
           revealButton.remove();
+          revealZone.classList.add("is-revealed");
+          linksPanel.classList.add("is-open");
+
+          const colors = ["#f3c74f", "#e35d48", "#47987e", "#2c6f9f", "#fffdf7"];
+          const particleCount = 28;
+
+          for (let index = 0; index < particleCount; index += 1) {
+            const particle = document.createElement("i");
+            const angle = (Math.PI * 2 * index) / particleCount;
+            const distance = 85 + Math.random() * 115;
+            particle.style.setProperty("--x", `${Math.cos(angle) * distance}px`);
+            particle.style.setProperty("--y", `${Math.sin(angle) * distance}px`);
+            particle.style.setProperty("--r", `${Math.random() * 540 - 270}deg`);
+            particle.style.setProperty("--delay", `${Math.random() * 130}ms`);
+            particle.style.setProperty("--particle-color", colors[index % colors.length]);
+            celebration.appendChild(particle);
+          }
+
           if (wasKeyboardActivated) linksPanel.querySelector("a")?.focus();
+          window.setTimeout(() => celebration.replaceChildren(), 1500);
         }, dismissalDelay);
-
-        const colors = ["#f3c74f", "#e35d48", "#47987e", "#2c6f9f", "#fffdf7"];
-        const particleCount = 28;
-
-        for (let index = 0; index < particleCount; index += 1) {
-          const particle = document.createElement("i");
-          const angle = (Math.PI * 2 * index) / particleCount;
-          const distance = 85 + Math.random() * 115;
-          particle.style.setProperty("--x", `${Math.cos(angle) * distance}px`);
-          particle.style.setProperty("--y", `${Math.sin(angle) * distance}px`);
-          particle.style.setProperty("--r", `${Math.random() * 540 - 270}deg`);
-          particle.style.setProperty("--delay", `${Math.random() * 130}ms`);
-          particle.style.setProperty("--particle-color", colors[index % colors.length]);
-          celebration.appendChild(particle);
-        }
-
-        window.setTimeout(() => celebration.replaceChildren(), 1500);
       });
     </script>
   </body>
