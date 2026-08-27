@@ -131,10 +131,21 @@
       revealButton.addEventListener("click", () => {
         if (revealButton.getAttribute("aria-expanded") === "true") return;
 
+        const wasKeyboardActivated = revealButton.matches(":focus-visible");
+        const dismissalDelay = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? 0
+          : 480;
+
         revealButton.setAttribute("aria-expanded", "true");
+        revealButton.disabled = true;
         revealButton.classList.add("is-activated");
         revealZone.classList.add("is-revealed");
         linksPanel.classList.add("is-open");
+
+        window.setTimeout(() => {
+          revealButton.remove();
+          if (wasKeyboardActivated) linksPanel.querySelector("a")?.focus();
+        }, dismissalDelay);
 
         const colors = ["#f3c74f", "#e35d48", "#47987e", "#2c6f9f", "#fffdf7"];
         const particleCount = 28;
