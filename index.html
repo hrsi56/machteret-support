@@ -23,6 +23,7 @@
       content="תמיכה בפרויקט המחתרת — פרויקט קהילתי עצמאי בן 10 שנים."
     />
     <meta name="twitter:image" content="https://hrsi56.github.io/machteret-support/og.png" />
+    <script>document.documentElement.classList.add("js");</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -37,42 +38,6 @@
       <div class="ambient ambient-two" aria-hidden="true"></div>
 
       <section class="support-card">
-        <p class="intro">
-          האחסון של המחתרת כרוך ב<strong>תשלום חודשי גבוה</strong>, שממומן כיום
-          באופן פרטי. מחירי גוגל עלו, והעברת פרויקט בן 10 שנים לשרת אחר מורכבת
-          מאוד. התרומה שלכם תעזור לכסות את עלות האחסון ולהשאיר את המחתרת פעילה.
-        </p>
-
-        <div class="actions" aria-label="קישורים מרכזיים">
-          <a
-            class="action-button action-drive"
-            href="https://drive.google.com/drive/folders/1yiN9g3CLwnxsR4vbTKDNlUPka0cvCfDJ"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span class="button-mark drive-mark" aria-hidden="true">D</span>
-            <span class="button-copy">
-              <strong>לכניסה לגוגל דרייב</strong>
-              <small>פתיחת תיקיית המחתרת</small>
-            </span>
-            <span class="arrow" aria-hidden="true">←</span>
-          </a>
-
-          <a
-            class="action-button action-paybox"
-            href="https://links.payboxapp.com/L5NwKC7vOUb"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span class="button-mark paybox-mark" aria-hidden="true">₪</span>
-            <span class="button-copy">
-              <strong>לתרומה דרך PayBox</strong>
-              <small>הצטרפות לקבוצת ״תשלום מחתרת״</small>
-            </span>
-            <span class="arrow" aria-hidden="true">←</span>
-          </a>
-        </div>
-
         <aside class="join-card" aria-label="הצטרפות לצוות והעלאת חומרי לימוד">
           <div class="join-copy">
             <p>
@@ -87,7 +52,98 @@
             </p>
           </div>
         </aside>
+
+        <p class="intro">
+          האחסון של המחתרת כרוך ב<strong>תשלום חודשי גבוה</strong>, שממומן כיום
+          באופן פרטי. מחירי גוגל עלו, והעברת פרויקט בן 10 שנים לשרת אחר מורכבת
+          מאוד. התרומה שלכם תעזור לכסות את עלות האחסון ולהשאיר את המחתרת פעילה.
+        </p>
+
+        <div class="reveal-zone" id="reveal-zone">
+          <button
+            class="reveal-button"
+            id="reveal-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="links-panel"
+          >
+            <span class="reveal-label">קראתי, תן לי את הקישורים</span>
+            <span class="reveal-spark" aria-hidden="true">✦</span>
+          </button>
+          <div class="celebration" id="celebration" aria-hidden="true"></div>
+
+          <div
+            class="links-panel"
+            id="links-panel"
+            role="region"
+            aria-label="קישורים לגוגל דרייב ולתרומה"
+          >
+            <div class="actions">
+              <a
+                class="action-button action-drive"
+                href="https://drive.google.com/drive/folders/1yiN9g3CLwnxsR4vbTKDNlUPka0cvCfDJ"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span class="button-mark drive-mark" aria-hidden="true">D</span>
+                <span class="button-copy">
+                  <strong>לכניסה לגוגל דרייב</strong>
+                  <small>פתיחת תיקיית המחתרת</small>
+                </span>
+                <span class="arrow" aria-hidden="true">←</span>
+              </a>
+
+              <a
+                class="action-button action-paybox"
+                href="https://links.payboxapp.com/L5NwKC7vOUb"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span class="button-mark paybox-mark" aria-hidden="true">₪</span>
+                <span class="button-copy">
+                  <strong>לתרומה דרך PayBox</strong>
+                  <small>הצטרפות לקבוצת ״תשלום מחתרת״</small>
+                </span>
+                <span class="arrow" aria-hidden="true">←</span>
+              </a>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
+
+    <script>
+      const revealButton = document.getElementById("reveal-button");
+      const linksPanel = document.getElementById("links-panel");
+      const revealZone = document.getElementById("reveal-zone");
+      const celebration = document.getElementById("celebration");
+
+      revealButton.addEventListener("click", () => {
+        if (revealButton.getAttribute("aria-expanded") === "true") return;
+
+        revealButton.setAttribute("aria-expanded", "true");
+        revealButton.classList.add("is-activated");
+        revealButton.querySelector(".reveal-label").textContent = "הנה הם";
+        revealZone.classList.add("is-revealed");
+        linksPanel.classList.add("is-open");
+
+        const colors = ["#f3c74f", "#e35d48", "#47987e", "#2c6f9f", "#fffdf7"];
+        const particleCount = 28;
+
+        for (let index = 0; index < particleCount; index += 1) {
+          const particle = document.createElement("i");
+          const angle = (Math.PI * 2 * index) / particleCount;
+          const distance = 85 + Math.random() * 115;
+          particle.style.setProperty("--x", `${Math.cos(angle) * distance}px`);
+          particle.style.setProperty("--y", `${Math.sin(angle) * distance}px`);
+          particle.style.setProperty("--r", `${Math.random() * 540 - 270}deg`);
+          particle.style.setProperty("--delay", `${Math.random() * 130}ms`);
+          particle.style.setProperty("--particle-color", colors[index % colors.length]);
+          celebration.appendChild(particle);
+        }
+
+        window.setTimeout(() => celebration.replaceChildren(), 1500);
+      });
+    </script>
   </body>
 </html>
