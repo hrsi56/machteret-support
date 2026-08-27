@@ -315,6 +315,15 @@ a { color: inherit; }
   margin: 0;
 }
 
+.contact-prompts {
+  display: grid;
+  gap: 5px;
+}
+
+.contact-email {
+  font-weight: 600;
+}
+
 .message-copy strong {
   color: #a34735;
   font-weight: 800;
