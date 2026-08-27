@@ -38,26 +38,34 @@
       <div class="ambient ambient-two" aria-hidden="true"></div>
 
       <section class="support-card">
-        <aside class="join-card" aria-label="הצטרפות לצוות והעלאת חומרי לימוד">
-          <div class="join-copy">
-            <p>
-              לקראת תחילת כל שנת לימודים אנחנו מחפשים סטודנטים וסטודנטיות משנה
-              א׳ בפסיכולוגיה ובביולוגיה, שיובילו את איסוף החומרים ואת פתיחת
-              השחזורים עבור השנתון שלהם.
-            </p>
-            <p>
-              יש לכם חומרי לימוד שתרצו להעלות למאגר? רוצים להצטרף לצוות הניהול?
-              כתבו לנו:
-              <a href="mailto:machteretbgu@gmail.com" dir="ltr">machteretbgu@gmail.com</a>
-            </p>
-          </div>
-        </aside>
+        <ol class="message-sequence" aria-label="שתי הודעות חשובות לקריאה">
+          <li class="message-card">
+            <span class="message-number" aria-hidden="true">1.</span>
+            <div class="message-copy">
+              <p>
+                לקראת תחילת כל שנת לימודים אנחנו מחפשים סטודנטים וסטודנטיות משנה
+                א׳ בפסיכולוגיה ובביולוגיה, שיובילו את איסוף החומרים ואת פתיחת
+                השחזורים עבור השנתון שלהם.
+              </p>
+              <p>
+                יש לכם חומרי לימוד שתרצו להעלות למאגר? רוצים להצטרף לצוות הניהול?
+                כתבו לנו:
+                <a href="mailto:machteretbgu@gmail.com" dir="ltr">machteretbgu@gmail.com</a>
+              </p>
+            </div>
+          </li>
 
-        <p class="intro">
-          האחסון של המחתרת כרוך ב<strong>תשלום חודשי גבוה</strong>, שממומן כיום
-          באופן פרטי. מחירי גוגל עלו, והעברת פרויקט בן 10 שנים לשרת אחר מורכבת
-          מאוד. התרומה שלכם תעזור לכסות את עלות האחסון ולהשאיר את המחתרת פעילה.
-        </p>
+          <li class="message-card">
+            <span class="message-number" aria-hidden="true">2.</span>
+            <div class="message-copy">
+              <p>
+                האחסון של המחתרת כרוך ב<strong>תשלום חודשי גבוה</strong>, שממומן כיום
+                באופן פרטי. מחירי גוגל עלו, והעברת פרויקט בן 10 שנים לשרת אחר מורכבת
+                מאוד. התרומה שלכם תעזור לכסות את עלות האחסון ולהשאיר את המחתרת פעילה.
+              </p>
+            </div>
+          </li>
+        </ol>
 
         <div class="reveal-zone" id="reveal-zone">
           <button
@@ -123,7 +131,6 @@
 
         revealButton.setAttribute("aria-expanded", "true");
         revealButton.classList.add("is-activated");
-        revealButton.querySelector(".reveal-label").textContent = "הנה הם";
         revealZone.classList.add("is-revealed");
         linksPanel.classList.add("is-open");
 

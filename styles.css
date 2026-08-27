@@ -81,21 +81,6 @@ a { color: inherit; }
   content: "";
 }
 
-.intro {
-  max-width: 740px;
-  margin: 0;
-  color: var(--ink);
-  font-size: clamp(1.2rem, 2.5vw, 1.42rem);
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  line-height: 1.65;
-}
-
-.intro strong {
-  color: #a34735;
-  font-weight: 800;
-}
-
 .actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -132,15 +117,45 @@ a { color: inherit; }
 .action-drive:hover { box-shadow: 0 17px 32px rgba(149, 108, 17, 0.27); }
 
 .action-paybox {
-  background: var(--green);
+  position: relative;
+  isolation: isolate;
+  z-index: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
   color: #fff;
-  box-shadow: 0 11px 25px rgba(18, 63, 59, 0.22);
+  box-shadow: 0 15px 34px rgba(18, 63, 59, 0.3), 0 0 28px rgba(243, 199, 79, 0.22);
+}
+
+.action-paybox::before {
+  position: absolute;
+  z-index: 0;
+  inset: -190%;
+  background: conic-gradient(from 0deg, transparent 0 35%, var(--yellow) 44%, #e35d48 50%, #62b798 56%, transparent 65% 100%);
+  content: "";
+  animation: orbit-light 3s linear infinite;
+}
+
+.action-paybox::after {
+  position: absolute;
+  z-index: 1;
+  inset: 3px;
+  border-radius: 17px;
+  background: linear-gradient(135deg, #164f49, #0b2f2c 72%);
+  content: "";
+  transition: background 180ms ease;
+}
+
+.action-paybox > * {
+  position: relative;
+  z-index: 2;
 }
 
 .action-paybox:hover {
-  background: #0d3532;
-  box-shadow: 0 17px 32px rgba(18, 63, 59, 0.28);
+  box-shadow: 0 20px 42px rgba(18, 63, 59, 0.36), 0 0 38px rgba(243, 199, 79, 0.32);
 }
+
+.action-paybox:hover::after { background: linear-gradient(135deg, #0f4540, #082926 72%); }
 
 .button-mark {
   display: grid;
@@ -176,28 +191,135 @@ a { color: inherit; }
 .arrow { font-size: 1.45rem; transition: transform 160ms ease; }
 .action-button:hover .arrow { transform: translateX(-4px); }
 
-.join-card {
-  margin: 0 0 clamp(26px, 4vw, 36px);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: #f7f2e8;
-  padding: clamp(22px, 3.5vw, 30px);
+.message-sequence {
+  position: relative;
+  display: grid;
+  gap: 15px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.join-copy {
+.message-sequence::before {
+  position: absolute;
+  z-index: 0;
+  top: 54px;
+  right: 28px;
+  bottom: 54px;
+  width: 4px;
+  border-radius: 99px;
+  background: linear-gradient(var(--yellow), #e35d48 47%, #47987e);
+  box-shadow: 0 0 18px rgba(71, 152, 126, 0.35);
+  content: "";
+  transform-origin: top;
+  animation: connector-draw 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.message-card {
+  --message-accent: #e35d48;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 3vw, 24px);
+  min-height: 164px;
+  overflow: hidden;
+  border: 1px solid rgba(16, 46, 44, 0.16);
+  border-radius: 23px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), #f7f2e8);
+  box-shadow: 0 12px 30px rgba(16, 46, 44, 0.08), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  padding: clamp(20px, 3vw, 28px);
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+  animation: message-arrival 720ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.message-card:nth-child(2) {
+  --message-accent: #47987e;
+  animation-delay: 140ms;
+}
+
+.message-card::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 6px;
+  background: linear-gradient(var(--message-accent), var(--yellow));
+  content: "";
+}
+
+.message-card::after {
+  position: absolute;
+  top: -70%;
+  left: -25%;
+  width: 38%;
+  height: 240%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+  content: "";
+  opacity: 0;
+  transform: rotate(16deg) translateX(0);
+  pointer-events: none;
+}
+
+.message-card:hover {
+  border-color: color-mix(in srgb, var(--message-accent), transparent 45%);
+  box-shadow: 0 18px 42px rgba(16, 46, 44, 0.13), 0 0 0 3px color-mix(in srgb, var(--message-accent), transparent 88%);
+  transform: translateY(-3px);
+}
+
+.message-card:hover::after {
+  animation: card-sheen 850ms ease forwards;
+}
+
+.message-number {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border: 3px solid #fffdf7;
+  border-radius: 18px;
+  background: var(--green);
+  color: var(--yellow);
+  box-shadow: 0 8px 20px rgba(18, 63, 59, 0.25), 0 0 0 1px rgba(18, 63, 59, 0.16);
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.message-number::after {
+  position: absolute;
+  inset: -7px;
+  border: 2px solid color-mix(in srgb, var(--message-accent), transparent 45%);
+  border-radius: 22px;
+  content: "";
+  animation: number-echo 2.6s ease-in-out infinite;
+}
+
+.message-copy {
+  position: relative;
+  z-index: 1;
   display: grid;
   gap: 16px;
-  color: #364f4d;
-  font-size: clamp(1.02rem, 2vw, 1.13rem);
+  color: var(--ink);
+  font-size: clamp(1.08rem, 2.2vw, 1.24rem);
   font-weight: 500;
-  line-height: 1.7;
+  letter-spacing: -0.01em;
+  line-height: 1.68;
 }
 
-.join-copy p {
+.message-copy p {
   margin: 0;
 }
 
-.join-copy a {
+.message-copy strong {
+  color: #a34735;
+  font-weight: 800;
+}
+
+.message-copy a {
   color: #24657e;
   font-size: 1.05em;
   font-weight: 700;
@@ -256,18 +378,10 @@ a { color: inherit; }
 
 .reveal-button::before {
   position: absolute;
-  inset: -180%;
-  background: conic-gradient(from 0deg, transparent 0 35%, var(--yellow) 44%, #e35d48 50%, #47987e 56%, transparent 65% 100%);
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.22) 47%, transparent 74%);
   content: "";
-  animation: orbit-light 3s linear infinite;
-}
-
-.reveal-button::after {
-  position: absolute;
-  inset: 3px;
-  border-radius: 19px;
-  background: linear-gradient(135deg, #164f49, #0b2f2c 72%);
-  content: "";
+  transform: translateX(115%);
 }
 
 .reveal-label,
@@ -286,6 +400,8 @@ a { color: inherit; }
   transform: translateY(-4px) scale(1.015);
   box-shadow: 0 22px 46px rgba(18, 63, 59, 0.35), 0 0 34px rgba(243, 199, 79, 0.2);
 }
+
+.reveal-button:hover::before { animation: button-sheen 750ms ease; }
 
 .reveal-button:focus-visible {
   outline: 4px solid #2c6f9f;
@@ -373,6 +489,32 @@ html:not(.js) .celebration {
   to { transform: rotate(1turn); }
 }
 
+@keyframes message-arrival {
+  from { opacity: 0; transform: translateY(24px) scale(0.975); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes connector-draw {
+  from { opacity: 0; transform: scaleY(0); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes number-echo {
+  0%, 100% { opacity: 0.25; transform: scale(0.94); }
+  50% { opacity: 0.75; transform: scale(1.05); }
+}
+
+@keyframes card-sheen {
+  0% { opacity: 0; transform: rotate(16deg) translateX(0); }
+  20% { opacity: 0.8; }
+  100% { opacity: 0; transform: rotate(16deg) translateX(410%); }
+}
+
+@keyframes button-sheen {
+  from { transform: translateX(115%); }
+  to { transform: translateX(-115%); }
+}
+
 @keyframes spark-pulse {
   50% { transform: scale(1.32) rotate(15deg); text-shadow: 0 0 18px rgba(243, 199, 79, 0.85); }
 }
@@ -415,11 +557,26 @@ html:not(.js) .celebration {
     padding: 34px 22px 28px;
   }
 
-  .intro { font-size: 1.12rem; line-height: 1.65; }
   .actions { grid-template-columns: 1fr; }
   .action-button { min-height: 92px; }
-  .join-card { padding: 20px; }
-  .join-copy { font-size: 1rem; }
+  .message-sequence { gap: 12px; }
+  .message-sequence::before { top: 49px; right: 23px; bottom: 49px; }
+  .message-card {
+    grid-template-columns: 48px minmax(0, 1fr);
+    align-items: start;
+    gap: 14px;
+    min-height: 0;
+    border-radius: 19px;
+    padding: 18px 16px;
+  }
+  .message-number {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    font-size: 1.23rem;
+  }
+  .message-number::after { inset: -5px; border-radius: 18px; }
+  .message-copy { gap: 12px; font-size: 1.03rem; line-height: 1.62; }
   .reveal-button { min-height: 66px; padding-inline: 18px; }
   .js .links-panel.is-open { max-height: 520px; }
 }
@@ -433,6 +590,11 @@ html:not(.js) .celebration {
   }
 
   .reveal-button::before,
+  .action-paybox::before,
+  .message-sequence::before,
+  .message-card,
+  .message-card:hover::after,
+  .message-number::after,
   .reveal-spark,
   .reveal-zone.is-revealed::before,
   .links-panel.is-open .action-button,
