@@ -109,6 +109,7 @@ a { color: inherit; }
 }
 
 .action-drive {
+  grid-column: 1 / -1;
   border-color: #dfb335;
   background: var(--yellow);
   box-shadow: 0 11px 25px rgba(149, 108, 17, 0.2);
@@ -116,7 +117,7 @@ a { color: inherit; }
 
 .action-drive:hover { box-shadow: 0 17px 32px rgba(149, 108, 17, 0.27); }
 
-.action-paybox {
+.action-donate {
   position: relative;
   isolation: isolate;
   z-index: 0;
@@ -127,7 +128,7 @@ a { color: inherit; }
   box-shadow: 0 15px 34px rgba(18, 63, 59, 0.3), 0 0 28px rgba(243, 199, 79, 0.22);
 }
 
-.action-paybox::before {
+.action-donate::before {
   position: absolute;
   z-index: 0;
   inset: -190%;
@@ -136,7 +137,7 @@ a { color: inherit; }
   animation: orbit-light 3s linear infinite;
 }
 
-.action-paybox::after {
+.action-donate::after {
   position: absolute;
   z-index: 1;
   inset: 3px;
@@ -146,16 +147,16 @@ a { color: inherit; }
   transition: background 180ms ease;
 }
 
-.action-paybox > * {
+.action-donate > * {
   position: relative;
   z-index: 2;
 }
 
-.action-paybox:hover {
+.action-donate:hover {
   box-shadow: 0 20px 42px rgba(18, 63, 59, 0.36), 0 0 38px rgba(243, 199, 79, 0.32);
 }
 
-.action-paybox:hover::after { background: linear-gradient(135deg, #0f4540, #082926 72%); }
+.action-donate:hover::after { background: linear-gradient(135deg, #0f4540, #082926 72%); }
 
 .button-mark {
   display: grid;
@@ -170,6 +171,7 @@ a { color: inherit; }
 .drive-mark { background: #fffdf7; }
 .drive-mark img { display: block; width: 38px; height: 38px; }
 .paybox-mark { background: var(--yellow); color: #173f3b; font-size: 1.35rem; }
+.bit-mark { background: #c2e9f2; color: #173f3b; }
 
 .button-copy {
   display: grid;
@@ -188,7 +190,7 @@ a { color: inherit; }
   white-space: nowrap;
 }
 
-.action-paybox small { color: rgba(255, 255, 255, 0.68); }
+.action-donate small { color: rgba(255, 255, 255, 0.68); }
 .arrow { font-size: 1.45rem; transition: transform 160ms ease; }
 .action-button:hover .arrow { transform: translateX(-4px); }
 
@@ -468,6 +470,10 @@ a { color: inherit; }
   animation-delay: 120ms;
 }
 
+.links-panel.is-open .action-button:nth-child(3) {
+  animation-delay: 240ms;
+}
+
 .celebration {
   position: absolute;
   z-index: 8;
@@ -601,7 +607,7 @@ html:not(.js) .celebration {
 
   .reveal-button::before,
   .reveal-button.is-activated,
-  .action-paybox::before,
+  .action-donate::before,
   .message-sequence::before,
   .message-card,
   .message-card:hover::after,
